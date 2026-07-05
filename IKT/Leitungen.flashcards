@@ -1,0 +1,50 @@
+# Leitungen – Begriffe und Formeln (IKT2)
+
+# Grundbegriffe
+Homogene Leitung <> Geometrische Abmessungen, Material und Isolationsmaterial sind über die gesamte Länge konstant
+Inhomogene Leitung (Pupinisierung) <> Leitungsinduktivität wird durch periodisch eingefügte Spulen erhöht
+Wellenlänge (Formel) => λ = c/f, mit c = c0/√(εr·µr), c0 = 3·10⁸ m/s (Lichtgeschwindigkeit im Vakuum)
+Elektrische Länge einer Leitung => l/λ (dimensionslos)
+Stationärer Zustand <> l/λ → 0: Strom und Spannung sind an jedem Ort und zu jeder Zeit gleich
+Quasistationärer Zustand <> l/λ < 0,1 – gilt praktisch als stationär (z.B. NF-Leitungen, Energietechnik)
+Ab wann muss man Leitungen "elektrisch lang" behandeln? <> Wenn l/λ nicht mehr klein ist – Ortsabhängigkeit von Strom und Spannung muss berücksichtigt werden (wellenförmige Ausbreitung)
+
+# Leitungsbeläge und Ersatzschaltbild
+Widerstandsbelag R' <> Widerstand pro Länge in Ω/km, beschreibt den Verlustwiderstand der Leiter
+Induktivitätsbelag L' <> Induktivität pro Länge in H/km, beschreibt den Einfluss des Magnetfelds um die Leiter
+Ableitungsbelag G' <> Leitwert pro Länge in S/km, beschreibt die endliche Isolation zwischen den Leitern
+Kapazitätsbelag C' <> Kapazität pro Länge in F/km, beschreibt das elektrische Feld zwischen den Leitern
+Telegraphengleichung => ∂²u/∂x² = L'C' · ∂²u/∂t² + (R'C' + L'G') · ∂u/∂t + R'G' · u
+
+# Fortpflanzungskonstante und Wellenwiderstand
+Fortpflanzungskonstante γ (Formel) => γ = α + jβ = √[(R' + jωL') · (G' + jωC')]
+Dämpfungskonstante α <> Realteil von γ, Einheit Np/km bzw. Np/m
+Phasenkonstante β <> Imaginärteil von γ, Einheit rad/km bzw. rad/m
+Wellenwiderstand ZW (allgemein, Formel) => ZW = √[(R' + jωL') / (G' + jωC')]
+Wellenwiderstand ZW bei verlustloser Leitung (R'=G'=0) => ZW = √(L'/C')
+Phasengeschwindigkeit vph (Formel) => vph = ω/β = 1/√(L'C')
+Amplitudenverlauf einer laufenden Welle (Formel) => u(x,t) = √2 · Ue,hin · e^(−αx) · cos(ωt − βx)
+Dämpfungsfreie Leitung: Voraussetzung <> Hohe Frequenzen bzw. verlustarme Leitung, sodass R' ≪ ωL' und G' ≪ ωC' (Näherung R'=G'=0)
+
+# Reflexion
+Reflexionsfaktor am Leitungsende (Formel) => rU(x=l) = (Za − ZW) / (Za + ZW)
+Reflexionsfaktor bei angepasster Leitung (Za=ZW) <> r = 0, keine Reflexion, gesamte Leistung wird im Abschlusswiderstand verbraucht
+Reflexionsfaktor bei Leerlauf (Za=∞) <> r = +1, Spannung wird gleichphasig reflektiert, Strom am Ende Ia=0
+Reflexionsfaktor bei Kurzschluss (Za=0) <> r = −1, Spannung wird gegenphasig reflektiert, Ua=0
+Bei welchen Abschlüssen treten stehende Wellen auf? <> Za=0 (Kurzschluss), Za=∞ (Leerlauf), Za=jωL bzw. Za=1/(jωC) – reine Blindwiderstände
+Anpassungsfaktor m (Formel) => m = Umin / Umax
+Welligkeitsfaktor / Stehwellenverhältnis s (VSWR) => s = 1/m
+
+# Eingangswiderstand einer Leitung
+Eingangswiderstand Z1 (allgemeine Formel) => Z1 = ZW · [(Za/ZW) + j·tan(2πl/λ)] / [1 + j(Za/ZW)·tan(2πl/λ)]
+Eingangswiderstand bei l = λ/4 => Z1 = ZW² / Za (reziproke Widerstandstransformation)
+Eingangswiderstand bei l = λ/2 <> Z1 = Za (Abschlusswiderstand wiederholt sich, U und I werden umgepolt)
+Eingangswiderstand bei Kurzschluss am Leitungsende (Formel) => Z1 = j · ZW · tan(2πl/λ) (reiner Blindwiderstand)
+Dämpfung in dB (Formel) => a[dB] = 20 · lg(Ue/Ua)
+
+# Musterlösung Übung 3
+Übung 3-6: 250km Leitung, Dämpfung 0,75dB, Ua=225V → Ue? => Ue = Ua · 10^(a/20) = 225V · 1,0902 ≈ 245,3V
+Übung 3-7: verlustlose Leitung, ZW=400Ω, L'=1,5mH/km → C'? => C' = L'/ZW² = 1,5·10⁻³/160000 = 9,375 nF/km
+Übung 3-8: γ für R'=8Ω/km, L'=2mH/km, G'=1µS/km, C'=5nF/km, ω=5000/s → γ? => γ=α+jβ ≈ 6,27 mNp/km + j·16,77 mrad/km (Polarform: Beträge multiplizieren, Winkel addieren, dann Wurzel ziehen)
+Übung 3-9: verlustlose HF-Leitung, f=500kHz, ZW=300Ω, L'=1,8µH/m → Phasenbelag β? => C'=L'/ZW²=20pF/m; β=ω·√(L'C') ≈ 0,01885 rad/m ≈ 18,85 mrad/m
+Übung 3-10: 10km Freileitung, angepasst, Ue=60V, α=45mNp/km → |Ua|? => |Ua| = Ue · e^(−αl) = 60V · e^(−0,45) ≈ 38,26V

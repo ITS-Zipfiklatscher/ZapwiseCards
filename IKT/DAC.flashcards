@@ -1,0 +1,33 @@
+# DAC – Digital-Analog-Umsetzer (IKT2)
+
+# Grundverfahren
+Parallelverfahren (DAC) <> Spannungsteiler stellt alle möglichen Spannungen bereit, ein Decoder schließt genau den passenden Schalter
+Wägeverfahren (DAC) <> Jedem Bit ist ein gewichteter Widerstand/Schalter zugeordnet, die Teilströme werden aufsummiert
+Zählverfahren (DAC) <> Ein einziger periodisch getakteter Schalter (PWM); der arithmetische Mittelwert ergibt die gewünschte Ausgangsspannung
+
+# Wägeverfahren – Formeln
+Wäge-DAC (4 Bit, Widerstände 2R,4R,8R,16R): Ausgangsspannung => Ua = −Uref·(z3/2 + z2/4 + z1/8 + z0/16) = −Uref·Z / (Zmax+1)
+Wäge-DAC allgemein: Zmax bei n Bit => Zmax = 2ⁿ − 1
+Warum Summationspunkt am OPV auf Massepotential? <> Durch die Gegenkopplung bleibt der virtuelle Summationspunkt bei 0V, dadurch werden die Teilströme ohne gegenseitige Beeinflussung aufsummiert
+Nachteil "Summation gewichteter Ströme" (einfache Schalter) <> Schalter müssen vollen Spannungshub zwischen Uref und Masse überwinden, parasitäre Kapazitäten werden ständig umgeladen
+Vorteil des Wechselschalter-DAC <> Jeder Widerstand bleibt immer angeschlossen (an Uref oder Masse) → konstante Belastung der Referenzquelle, Innenwiderstand muss nicht 0 sein
+Warum R2R-Leiternetzwerk statt binär gewichteter Widerstände? <> Nur zwei Widerstandswerte (R und 2R) nötig – in ICs viel präziser und einfacher herstellbar als eine große Widerstandsspreizung
+
+# Vorzeichenbehaftete Zahlen (Offset-Binär)
+Offset-Binär-Prinzip (8 Bit) <> Zahlenbereich −128…+127 wird um +128 verschoben auf 0…255; Addition von 128 entspricht Negation des Vorzeichenbits (MSB)
+Offset-Kompensation (Formel) => 128 · ULSB = ½ · Uref
+Ausgangsspannung mit korrigiertem Vorzeichen (8 Bit, Formel) => Ua = Uref · Z / 256
+
+# Genauigkeit von DA-Umsetzern
+Nullpunktsfehler (DAC) <> Verursacht durch Sperrströme, die durch die geöffneten Schalter fließen
+Vollausschlagsfehler (DAC) <> Verursacht durch Widerstand der geschlossenen Schalter und Ungenauigkeit von RFB
+Wie werden Nullpunkts- und Vollausschlagsfehler behoben? <> Durch Abgleich (beide Fehler sind abgleichbar)
+Nichtlinearität (DAC) <> Nicht abgleichbarer Fehler; gibt an, wie weit eine Stufe im ungünstigsten Fall von 1 LSB abweicht; üblich ≤ ±½ LSB
+Wo liegt der kritischste Fall der Nichtlinearität? <> In der Bereichsmitte, wenn nur das höchste Bit (MSB) schaltet
+Monotonie-Fehler (DAC) <> Tritt auf, wenn Nichtlinearität > 1 LSB – die Ausgangsspannung sinkt trotz Erhöhung der Zahl
+Einschwingzeit (DAC) <> Zeit, bis der Ausgang nach einem Sprung 0→Zmax mit ±½ LSB Genauigkeit stationär ist
+Glitch (DAC) <> Störimpuls beim Zahlenwechsel; kritisch bei MSB-Wechsel in der Bereichsmitte (Amplitude bis zum halben Vollausschlag möglich)
+Abhilfen gegen Glitches <> Deglitcher (Sample&Hold während der Glitch-Phase) oder interner flankengetriggerter Datenspeicher (glitcharme DACs)
+
+# Musterlösung Übung 3
+Übung 3-5: Wäge-DAC, Uref=5V, R=4,7kΩ → ULSB und Ua bei Vollausschlag (Z=15)? => ULSB=Uref/16=0,3125V; Ua(Z=15)=−Uref·15/16=−4,6875V; R kürzt sich heraus, nur das Widerstandsverhältnis bestimmt Ua/Uref

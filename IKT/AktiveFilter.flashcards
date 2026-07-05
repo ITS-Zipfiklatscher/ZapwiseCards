@@ -1,0 +1,54 @@
+# Aktive Filter – Begriffe und Formeln (IKT2)
+
+# Grundlagen
+Warum aktive statt RLC-Filter bei niedrigen Grenzfrequenzen? <> Spulen würden unhandlich groß mit schlechten Eigenschaften; der OPV übernimmt die Funktion der Spule (keine Induktivität nötig)
+Vorteile aktiver Filter <> Keine Induktivitäten nötig, Verstärkung im Durchlassbereich möglich, mehrere Stufen beeinflussen sich beim Kaskadieren nicht gegenseitig
+Nachteile aktiver Filter <> OPV braucht Versorgungsspannung, nur kleine Leistungen filterbar, nur für niedrige Frequenzen geeignet
+
+# Approximation des idealen Tiefpasses
+Amplitudengang des approximierten Tiefpasses (Formel) => |H(jΩ)|² = 1 / (1 + Fn²(Ω)), mit Ω = ω/ωg (normierte Frequenz)
+Butterworth-Filter: charakteristische Funktion Fn(Ω) => Fn(Ω) = ε·Ωⁿ
+Butterworth-Filter (Eigenschaft) <> Extrem flacher, monoton fallender Amplitudengang im Durchlassbereich (keine Welligkeit); Sprungantwort mit deutlichem Überschwingen
+Tschebyscheff-Filter: charakteristische Funktion Fn(Ω) => Fn(Ω) = ε·vₙ(Ω)
+Tschebyscheff-Filter (Eigenschaft) <> Konstante Welligkeit im Durchlassbereich; steilerer Übergang zum Sperrbereich als Butterworth bei gleicher Ordnung
+Tschebyscheff-Polynom v1(Ω) => v1(Ω) = Ω
+Tschebyscheff-Polynom v2(Ω) => v2(Ω) = 2Ω² − 1
+Tschebyscheff-Polynom v3(Ω) => v3(Ω) = 4Ω³ − 3Ω
+Cauer-Filter (Eigenschaft) <> Welligkeit auch im Sperrbereich mit Sperrstellen bei endlichen Frequenzen; steilster Übergang bei gleicher Filterordnung
+Steilheit des Übergangs bei gleicher Filterordnung (Reihenfolge) <> Cauer > Tschebyscheff > Butterworth > kritische Dämpfung/Bessel
+
+# Allgemeine Übertragungsfunktion
+Allgemeine Tiefpass-Übertragungsfunktion (n-ter Ordnung) => H(S) = A0 / Π(1 + ai·S + bi·S²), mit S = normierte komplexe Frequenz
+Wie kommt man vom Tiefpass zum Hochpass? => Normierte Frequenz S wird durch 1/S ersetzt (Spiegelung des Amplitudengangs an der Grenzfrequenz)
+
+# Aktiver Tiefpass 1. Ordnung
+TP 1. Ordnung: Übertragungsfunktion => H(S) = −(R2/R1) / (1 + ωg·R2·C1·S) = A0 / (1 + a1·S)
+TP 1. Ordnung: R2 berechnen => R2 = a1 / (2π·fg·C1)
+TP 1. Ordnung: R1 berechnen => R1 = −R2 / A0
+TP 1. Ordnung: Dimensionierungsreihenfolge <> C1 wählen, dann R2 berechnen, dann R1 berechnen
+Bedeutung von A0 <> Gleichspannungsverstärkung (Verstärkung bei ω = 0)
+
+# Aktiver Hochpass 1. Ordnung
+HP 1. Ordnung: Übertragungsfunktion => H(S) = −(R2/R1) / (1 + 1/(ωg·R1·C1·S)) = A∞ / (1 + a1·(1/S))
+HP 1. Ordnung: R1 berechnen => R1 = 1 / (ωg·C1·a1)
+HP 1. Ordnung: R2 berechnen => R2 = −A∞ · R1
+Bedeutung von A∞ <> Verstärkung bei hohen Frequenzen (Durchlassbereich des Hochpasses)
+HP 1. Ordnung: Bauteilanordnung <> C1 in Serie am Eingang, R1 danach zum invertierenden Eingang, R2 rein ohmsch in der Gegenkopplung (kein C)
+
+# Aktiver Tiefpass 2. Ordnung (Mehrfachgegenkopplung)
+TP 2. Ordnung: Übertragungsfunktion => H(S) = A0 / (1 + a1·S + b1·S²)
+TP 2. Ordnung: A0 (Formel) => A0 = −R2 / R1
+TP 2. Ordnung: a1 (Formel) => a1 = ωg·C1·(R2 + R3 + R2·R3/R1)
+TP 2. Ordnung: b1 (Formel) => b1 = ωg² · C1 · C2 · R2 · R3
+TP 2. Ordnung: R2 berechnen => R2 = [a1·C2 − √(a1²C2² − 4·C1·C2·b1·(1−A0))] / (4π·fg·C1·C2)
+TP 2. Ordnung: R3 berechnen => R3 = b1 / (4π²·fg²·C1·C2·R2)
+TP 2. Ordnung: Nebenbedingung für reelles R2 => C2/C1 ≥ 4·b1·(1−A0) / a1²
+TP 2. Ordnung: Dimensionierungsreihenfolge <> C1 und C2 wählen (Nebenbedingung beachten), dann R2, R1, R3 berechnen
+
+# Filter höherer Ordnung
+Filter 3. Ordnung: Aufbau <> Kettenschaltung aus Stufe 1. Ordnung (a1) und Stufe 2. Ordnung (a2, b2) → −60 dB/Dekade
+Gesamtverstärkung einer Filterkette (Formel) => A0,ges = A01 · A02
+
+# Musterlösungen Übung 3
+Übung 3-1: Butterworth-HP 1.Ord., a1=1, A∞=−5, fg=15kHz, C1=1nF → R1, R2? => ωg=2π·fg≈94247,8 rad/s; R1=1/(ωg·C1·a1)≈10,61kΩ; R2=−A∞·R1≈53,05kΩ
+Übung 3-2: Butterworth-TP 1.Ord., a1=1, A0=−5, fg=15kHz, C1=1nF → R1, R2? => ωg≈94247,8 rad/s; R2=a1/(ωg·C1)≈10,61kΩ; R1=−R2/A0≈2,12kΩ
