@@ -1,7 +1,8 @@
-# ADC – Analog-Digital-Umsetzer (IKT2)
+# ADC – Analog-Digital-Umsetzer (Teil 2, IKT2)
 
 # Ablauf der AD-Wandlung
 Die 4 Schritte der AD-Wandlung <> 1. Bandbegrenzung, 2. Abtastung (Sampling), 3. Quantisierung, 4. Codierung
+Quantisierung – was passiert dabei? <> Der (theoretisch unendlich feine) Analogwert wird auf die nächstliegende von 2ⁿ festen Stufen gerundet; dabei entsteht ein Fehler von max. ±½ LSB
 
 # Abtasttheorem und Aliasing
 Abtasttheorem (Nyquist-Shannon), Formel => fA ≥ 2 · fS (fA = Abtastfrequenz, fS = höchste im Signal enthaltene Frequenz)
@@ -11,28 +12,16 @@ Alias-Frequenz (Formel) => fS' = |fA − fS| (allgemein |n·fA ± fS|)
 Multiplikation Nutzsignal × Abtastsignal (Additionstheorem-Herleitung) => k·US·UA·cos(ωSt)·cos(ωAt) = (k·US·UA/2) · [cos((ωA+ωS)t) + cos((ωA−ωS)t)]
 Was liefert die Multiplikation im Frequenzbereich? <> Summen- und Differenzfrequenz fA+fS und fA−fS (das Originalspektrum wiederholt sich periodisch um Vielfache von fA)
 
-# Sample & Hold
-Sample & Hold – Zweck <> Periodische Musterentnahme plus Zwischenspeicherung (meist Kondensator), da die Abtastdauer für die nachfolgende Codierung zu kurz ist
-Droop <> Spannungsabsinken am Haltekondensator während der Haltephase (z.B. ≤0,5 LSB gefordert)
-
-# Quantisierung
-Quantisierungsfehler (maximal) <> ±½ · ULSB
-Quantisierungsrauschen, Effektivwert (Formel) => Ur,eff = ULSB / √12
-Signal/Rauschabstand SNR (Formel) => SNR[dB] = 20 · lg(Us,eff / Ur,eff) = N · 6dB + 1,8dB
-Merkregel: SNR-Zuwachs pro zusätzlichem Bit <> ca. 6 dB pro Bit
-
-# ADC-Grundprinzipien
-Flash-ADC / Parallelverfahren (Prinzip) <> Ein eigener Komparator für jeden Ausgangszustand (n Bit → 2ⁿ−1 Komparatoren); sehr schnell (<10ns), aber hoher Bauteilaufwand
-SAR-ADC / Wägeverfahren (Prinzip) <> DAC wird sukzessive an die Eingangsspannung angeglichen, MSB zuerst; n Vergleiche für n Bit Auflösung
+# ADC-Typen: Funktionsprinzip und Vor-/Nachteile
+Flash-ADC / Parallelverfahren (Prinzip) <> Ein eigener Komparator für jeden Ausgangszustand (n Bit → 2ⁿ−1 Komparatoren)
+Flash-ADC: Vor- und Nachteile <> Vorteil: extrem schnell (<10ns); Nachteil: enormer Bauteilaufwand und Verlustleistung, meist nur 4-8 Bit Auflösung
+SAR-ADC / Wägeverfahren (Prinzip, Blockschaltbild) <> DAC wird sukzessive an die Eingangsspannung angeglichen, MSB zuerst; n Vergleiche für n Bit. Blöcke: DAC, Komparator, sukzessives Approximationsregister (SAR), Taktoszillator
 SAR-ADC: warum Sample&Hold davor nötig? <> Die Eingangsspannung muss während der gesamten Wandlung konstant bleiben, da schon der erste Vergleich an der LSB-Schwelle liegen kann
-SAR-ADC: Schwachpunkt <> Schlechte differentielle Linearität, verursacht durch den internen DAC
-Rampenverfahren / Kompensationsverfahren (Formel) => Umess = Uref · t / T (T = Periodendauer der Sägezahnspannung)
-Single-Slope-Verfahren (Nachteil) <> Genauigkeit hängt direkt von der Zeitkonstante des Sägezahngenerators ab, >0,1% kaum erreichbar; störanfällig
+SAR-ADC: Vor- und Nachteile <> Vorteil: gute Kombination aus Geschwindigkeit, Auflösung (bis 18 Bit) und Preis; Nachteil: schlechte differentielle Linearität (verursacht durch den internen DAC)
+Rampenverfahren / Kompensationsverfahren (Prinzip und Formel) => Umess = Uref · t / T (T = Periodendauer der intern erzeugten Sägezahnspannung, mit der die Messspannung verglichen wird)
+Rampenverfahren: Nachteil <> Genauigkeit hängt direkt von der Zeitkonstante des Sägezahngenerators ab (>0,1% kaum erreichbar); störanfällig gegen Brumm und Spannungsspitzen
 Dual-Slope-Verfahren (Prinzip) <> Integriert Ue für feste Zeit t1 auf, dann Uref mit umgekehrtem Vorzeichen bis der Integrator wieder bei 0 ist (t2); Zählerstand während t2 ist proportional zu Ue
-Warum ist das Dual-Slope-Verfahren so genau? <> Die Zeitkonstante R·C kürzt sich heraus, da sie in beiden Integrationsphasen (t1 und t2) gleichermaßen wirkt
-Wo wird das Dual-Slope-Verfahren bevorzugt eingesetzt? <> In Digitalmultimetern (hohe Genauigkeit und Störunterdrückung wichtiger als Geschwindigkeit)
-Integrator-Grundschaltung, Ausgangsspannung (Formel) => UI(t) = −(1/RC) · ∫₀ᵗ U1(τ) dτ
-Komparator-Kompensationsschaltung (Prinzip) <> Vergleicht Messspannung Ux mit intern erzeugter, linear ansteigender Sägezahnspannung; Impulsbreite proportional zur Messspannung, wird durch Taktzählung in eine Zahl umgesetzt
+Dual-Slope-Verfahren: Vor- und Nachteile <> Vorteil: sehr genau und störunempfindlich, da sich die RC-Zeitkonstante in beiden Phasen heraushebt; Nachteil: langsam (10ms-1s), daher v.a. in Digitalmultimetern eingesetzt
 
 # Musterlösung Übung 3
 Übung 3-3: Fernsprechsignal Bandbreite 3100Hz → minimale Abtastfrequenz? Effekt bei 5000Hz? => fA,min=2·3100Hz=6200Hz; bei 5000Hz (<6200Hz) wird das Abtasttheorem verletzt → Aliasing

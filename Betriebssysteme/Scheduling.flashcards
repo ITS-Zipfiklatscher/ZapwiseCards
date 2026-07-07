@@ -1,0 +1,18 @@
+# Scheduling
+
+FCFS (First Come First Served) <> Prozesse werden strikt in Ankunftsreihenfolge abgearbeitet — Bursttime spielt keine Rolle; nicht-präemptiv
+SJF (Shortest Job First) <> Der Prozess mit der kürzesten (bekannten) Bursttime wird zuerst ausgeführt; nicht-präemptiv
+SRT/SRTN (Shortest Remaining Time) <> Präemptive Variante von SJF — es läuft immer der Prozess mit der kürzesten Restlaufzeit
+Round Robin (RR) <> Jeder Prozess erhält reihum ein festes Zeitquantum; läuft es ab, wird verdrängt und ans Ende der Ready-Queue gestellt
+ML (Multi-Level / Priority Scheduling) <> Prozesse haben feste Prioritäten; höhere Priorität wird immer bevorzugt — Risiko: Verhungern (Starvation)
+MLF (Multi-Level Feedback) <> Mehrere Warteschlangen mit steigendem Zeitquantum; verbraucht ein Prozess sein Quantum ohne fertig zu werden, wird er in eine langsamere Stufe degradiert
+
+Nicht verdrängend (non-preemptive) => Prozess läuft, bis er blockiert, terminiert oder freiwillig verzichtet — kein Entzug durch den Zeitgeber
+Verdrängend (preemptive) => Zusätzlich Entzug möglich bei Ablauf des Zeitquantums oder wenn ein wichtigerer Prozess bereit wird
+
+Waiting Time => Turnaround Time − Burst Time
+Turnaround/Throughput Time => Fertigstellungszeitpunkt − Arrival Time
+Normalized Throughput Time => Throughput Time / Burst Time
+
+Exponentielle Glättung (Burst-Time-Schätzung) => τ(n+1) = α·t(n) + (1−α)·τ(n)
+Exponentielle Glättung: was bedeutet α=1? => Die Schätzung entspricht exakt dem letzten Messwert — die Historie wird komplett ignoriert

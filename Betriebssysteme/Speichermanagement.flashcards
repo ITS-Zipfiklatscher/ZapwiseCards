@@ -1,0 +1,21 @@
+# Speichermanagement
+
+Statische Daten <> Existieren über die gesamte Programmlaufzeit, liegen im Datensegment (z. B. globale Arrays)
+Dynamische Daten auf dem Stack <> Kürzere Lebensdauer, Teil des Aktivierungsrahmens, implizite Freigabe beim Verlassen der Funktion
+Dynamische Daten auf dem Heap <> Kürzere Lebensdauer, explizit alloziert (malloc) und explizit freigegeben (free)
+
+Externe Fragmentierung <> Bei variablen Blockgrößen: verstreute Lücken zwischen belegten Blöcken, einzeln zu klein (typisch bei Segmentierung)
+Interne Fragmentierung <> Bei festen Blockgrößen: Verschnitt innerhalb eines zu groß zugewiesenen Blocks (typisch bei Paging/Buddy-System)
+Kompaktierung (Compaction) => Belegte Blöcke werden zusammengeschoben, damit alle Lücken zu einem großen Freibereich verschmelzen; Problem: Zeigeraktualisierung, Lösung: Master-Pointer
+
+First Fit <> Erste ausreichend große Lücke wird gewählt — schnell, aber Lückenhäufung am Listenanfang
+Best Fit <> Kleinste noch ausreichende Lücke wird gewählt — wenig Verschnitt, aber viele winzige Restlücken
+Worst Fit <> Größte verfügbare Lücke wird gewählt — vermeidet winzige Restlücken, aber große Lücken werden schnell verbraucht
+
+Segmentierung => Adressumsetzung mit Segmenten beliebiger Größe: A_Physisch = A_Segmentstart + Offset
+Paging => Adressumsetzung mit Seiten fester Größe: A_Physisch = Seitengröße · Seitenrahmennummer + Relativadresse
+Was bleibt beim Paging bei der Adressumsetzung unverändert? => Das Offset (1:1-Kopie) — nur die Seitennummer wird durch die Seitenrahmennummer ersetzt
+Valid-Bit (V-Bit) in der Seitentabelle => Zeigt an, ob die Seite aktuell im Hauptspeicher ist; bei V=0 tritt ein Seitenfehler (Page Fault) auf
+
+Cache-Formel (effektive Zugriffszeit) => T_eff = h·T_c + (1−h)·T_m
+Swapping <> Ganze Prozesse werden komplett auf die Festplatte ausgelagert; Problem: Prozess passt bei Wiedereinlagerung evtl. nicht mehr in eine freie Partition

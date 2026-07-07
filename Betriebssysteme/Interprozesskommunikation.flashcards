@@ -1,0 +1,22 @@
+# Interprozesskommunikation
+
+Deadlock <> Eine Gruppe von Prozessen ist dauerhaft blockiert, weil jeder auf ein Ereignis wartet, das nur ein anderer Prozess der Gruppe herbeiführen kann
+Coffman-Bedingungen (4) => Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait
+Mutual Exclusion => Eine Ressource kann nur von einem Prozess gleichzeitig exklusiv genutzt werden
+Circular Wait => Es existiert eine zyklische Wartekette von Prozessen
+
+Deadlock-Strategien (4) => Ignorieren, Vorbeugung (Prevention), Vermeidung (Avoidance), Erkennung & Auflösung (Detection & Recovery)
+Deadlock-Vermeidung durch Ressourcenordnung => Eine feste, systemweite Reservierungsreihenfolge verhindert zyklisches Warten
+
+Race Condition <> Das Ergebnis hängt davon ab, in welcher Reihenfolge bzw. wann Threads/Prozesse laufen
+Kritischer Abschnitt (Critical Section) <> Codeabschnitt mit Zugriff auf gemeinsame Variablen/Ressourcen
+
+Semaphor <> Besteht aus Identität, Zähler, Warteschlange und den atomaren Operationen P (Down/Wait) und V (Up/Signal)
+Binärer Semaphor (Mutex) <> Zähler kann nur 0 oder 1 sein — exklusiver Ausschluss
+Zählsemaphor (Counting Semaphore) <> Zähler kann beliebige nicht-negative Werte annehmen — bis zu N Nutzer gleichzeitig
+
+Erzeuger-Verbraucher-Problem (Producer-Consumer) <> Klassisches Synchronisationsproblem, meist mit Ringpuffer und zwei Zählsemaphoren (freie/belegte Plätze) plus Mutex gelöst
+Leser-Schreiber-Problem (Readers-Writers) <> Mehrere Leser dürfen gleichzeitig zugreifen, ein Schreiber benötigt exklusiven Zugriff
+
+Named Pipe (FIFO) vs. Unnamed Pipe <> Named: mit Namen im Dateisystem, auch für nicht verwandte Prozesse. Unnamed: ohne Namen, nur zwischen verwandten Prozessen (z. B. nach fork())
+Shared Memory <> Derselbe physische Speicherbereich wird in die Adressräume mehrerer Prozesse eingeblendet — schnellster IPC-Mechanismus, erfordert aber externe Synchronisation

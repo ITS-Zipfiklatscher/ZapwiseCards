@@ -1,0 +1,23 @@
+# Prozesse & Threads
+
+# Grundbegriffe
+Prozess <> Ein Programm in Ausführung, bestehend aus Text-, Daten- und Stack-Segment sowie Statusinformationen (PCB)
+Thread <> Parallel ablaufende Aktivität innerhalb eines Prozesses mit gemeinsamer Ressourcennutzung
+PCB (Process Control Block) => Prozessverwaltungsdaten (u. a. virtueller Programmzähler, Register, Zustand)
+Was muss bei einem Prozesswechsel zusätzlich zum Kontext umgeschaltet werden (im Gegensatz zum Thread-Wechsel)? => Die MMU (der Adressraum) — deshalb ist ein Thread-Wechsel günstiger
+Was ist pro Prozess vorhanden, aber nicht pro Thread? => Adressraum, globale Variablen, geöffnete Dateien, Accounting-Informationen
+
+# fork/exec/wait
+fork() => Dupliziert den aufrufenden Prozess; liefert im Kind 0, im Elternteil die PID des Kindes
+exec()-Familie => Ersetzt das Speicherabbild des aufrufenden Prozesses durch ein neues Programm — kein neuer Prozess (PID bleibt gleich)
+wait() => Elternprozess blockiert, bis ein Kind terminiert, und holt dessen Exit-Status ab
+
+# Zombie & Orphan
+Zombie-Prozess <> Ein bereits terminierter Prozess, dessen Prozesstabelleneintrag noch nicht durch wait() des Elternprozesses abgeholt wurde
+Orphan (Waisenprozess) <> Entsteht, wenn der Elternprozess terminiert, bevor sein Kind terminiert; wird vom init-Prozess adoptiert
+Wie verhindert man einen langen Zombie-Zustand? => Double Fork (Enkelkind wird zum Orphan und von init automatisch eingesammelt) oder ein SIGCHLD-Handler mit waitpid()
+
+# Zustände & Parallelität
+Welche drei Grundzustände hat ein Prozess? => Rechnend (running), Rechenbereit (ready), Blockiert (blocked)
+Gibt es einen direkten Übergang von "Blockiert" zu "Rechnend"? => Nein — ein blockierter Prozess muss immer zuerst über "Rechenbereit" laufen
+Parallelität vs. Nebenläufigkeit <> Parallelität: Aktivitäten laufen tatsächlich gleichzeitig (mehrere CPUs). Nebenläufigkeit: Aktivitäten sind quasi-parallel per Scheduling auf einer CPU verschränkt

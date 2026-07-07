@@ -1,0 +1,20 @@
+# Betriebssystemaufbau
+
+# Grundlagen
+Betriebssystem (DIN 44300) <> Programme eines digitalen Rechensystems, die zusammen mit den Eigenschaften der Rechenanlage die Ausführung von Programmen steuern und überwachen
+Doppelrolle eines Betriebssystems => Betriebsmittelverwalter (Resource Manager) und Kontrollprogramm
+
+# Kernel-Architekturen
+Monolithischer Kernel <> Speicher-/Prozessverwaltung UND Treiber im selben Adressraum (Ring 0) — schnell, aber ein Fehler kann das ganze System stürzen (z. B. Linux)
+Mikrokernel <> Nur Speicher-/Prozessverwaltung und Basis-IPC im Kernel; Treiber/Dateisystem laufen als Server im User Mode (z. B. Minix)
+Hybridkernel <> Kompromiss: manche Dienste (z. B. Device Driver) laufen im Kernel Mode, andere im User Mode (z. B. Windows, macOS)
+
+# Privilegien & Systemaufrufe
+Ring 0 vs. Ring 3 <> Ring 0 = höchstes Privileg (Kernel); Ring 3 = niedrigstes Privileg (Benutzerapplikationen)
+Wie gelangt ein unprivilegierter Prozess in einen privilegierteren Ring? => Nur über Gates (Zugangstore) bzw. Systemaufrufe
+Wie erfolgt der Wechsel von User Mode in Kernel Mode? => Hardwareunterstützt über Interrupts (Trap)
+printf() vs. write() => printf() ist eine Bibliotheksfunktion im User Mode, die intern den Systemaufruf write() auslöst — erst dieser wechselt in den Kernel Mode
+
+# CPU <-> Geräte
+Busy Waiting (Polling) <> CPU wartet aktiv, bis ein Gerät bereit ist
+DMA (Direct Memory Access) <> Datentransfer direkt zwischen Gerät und Speicher, ohne dass die CPU jedes Datenwort selbst kopiert
