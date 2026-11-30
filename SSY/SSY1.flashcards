@@ -1,0 +1,50 @@
+# SSY1 – Signale und Systeme 1 (Skript Jöchtl, Übung WS26)
+
+# Fourier-Reihe
+Fourier-Reihe (reell), Formel => s(t) = A₀/2 + Σₙ₌₁^∞ [Aₙ·cos(nω₀t) + Bₙ·sin(nω₀t)], mit ω₀ = 2π/T₀
+Fourier-Koeffizienten A₀/2, Aₙ, Bₙ => A₀/2 = 1/T₀·∫₀^T₀ s(t) dt (Mittelwert); Aₙ = 2/T₀·∫₀^T₀ s(t)·cos(nω₀t) dt; Bₙ = 2/T₀·∫₀^T₀ s(t)·sin(nω₀t) dt
+Herleitung von Aₙ – Idee => Beide Seiten mit cos(kω₀t) multiplizieren und über eine Periode integrieren; Orthogonalität: ∫cos·cos = T₀/2 nur für n = k, ∫sin·cos = 0 → es bleibt nur A_k·T₀/2 übrig → A_k = 2/T₀·∫ s·cos(kω₀t) dt
+Gerade / ungerade Funktion – Folgen für die Koeffizienten <> Gerade s(−t) = s(t): nur Cosinus-Anteile, Bₙ = 0; ungerade s(−t) = −s(t): nur Sinus-Anteile, Aₙ = 0 und A₀ = 0
+
+# Komplexe Fourier-Reihe
+Komplexe Fourier-Reihe, Formel => s(t) = Σₙ₌₋∞^∞ Cₙ·e^(jnω₀t), Cₙ = 1/T₀·∫₀^T₀ s(t)·e^(−jnω₀t) dt
+Zusammenhang Cₙ ↔ Aₙ, Bₙ => Cₙ = (Aₙ − jBₙ)/2; C₋ₙ = Cₙ* (bei reellem Signal); C₀ = A₀/2; Aₙ = 2·Re{Cₙ}, Bₙ = −2·Im{Cₙ}; |Cₙ| = ½·√(Aₙ² + Bₙ²)
+Herleitung der komplexen Reihe – Idee => Euler einsetzen: cos x = (e^(jx) + e^(−jx))/2, sin x = (e^(jx) − e^(−jx))/(2j); nach e^(+jnω₀t) und e^(−jnω₀t) sortieren → Vorfaktoren sind Cₙ und C₋ₙ
+
+# Fourier-Transformation
+Fourier-Transformation und Rücktransformation => S(f) = ∫ s(t)·e^(−j2πft) dt; s(t) = ∫ S(f)·e^(j2πft) df (Grenzen ±∞); in ω: s(t) = 1/(2π)·∫ S(ω)·e^(jωt) dω
+Herleitung der Fourier-Transformation aus der Fourier-Reihe – Idee => Nichtperiodisch = periodisch mit T₀ → ∞; Linienabstand Δf = 1/T₀ → df, n·f₀ → f; Cₙ → 0, deshalb S(f) = lim Cₙ·T₀; die Summe wird zum Integral (Riemann-Summe)
+Rechteckimpuls (Höhe h, Breite T, von 0 bis T) → Spektrum (Mitschrift) => S(ω) = hT·si(ωT/2)·e^(−jωT/2); |S(ω)| = hT·|si(ωT/2)|; si(x) = sin(x)/x, si(0) = 1 (l'Hospital); Nullstellen bei f = k/T
+Dirac-Impuls: Spektrum (Mitschrift) => Rechteck mit Fläche 1 und T → 0 ergibt |S| = 1·si(0) = 1, also F{δ(t)} = 1 (alle Frequenzen gleich stark); allgemein F{C·δ(t − t₀)} = C·e^(−jωt₀)
+Dirac-Stoßfolge im Zeit- und Frequenzbereich (Mitschrift) => Dirac-Folge mit Abstand T im Zeitbereich ∘—• Dirac-Folge mit Abstand 1/T im Frequenzbereich (Gewicht 1/T)
+Verschiebungssatz => s(t − t₀) ∘—• S(f)·e^(−j2πft₀) (nur die Phase ändert sich, der Betrag bleibt gleich)
+Dämpfungssatz (Modulationssatz) => s(t)·e^(j2πf₀t) ∘—• S(f − f₀) (das Spektrum wird um f₀ verschoben)
+
+# Energie, Leistung, Parseval
+Energie, mittlere Leistung, Effektivwert => E = ∫ |s(t)|² dt; P = lim(T→∞) 1/T·∫ |s(t)|² dt (über −T/2…T/2); U_eff = √P (Sinus: Ŝ/√2)
+Satz von Parseval => ∫ |s(t)|² dt = ∫ |S(f)|² df – die Energie ist im Zeit- und Frequenzbereich gleich; |S(f)|² = Energiedichte
+Parseval – Beweisidee => |s|² = s·s*; s* durch die konjugierte Rücktransformation ∫ S*(f)·e^(−j2πft) df ersetzen; Integrale vertauschen; das innere Integral ist S(f) → ∫ S*·S df = ∫ |S|² df
+
+# Faltung
+Faltungsintegral und Vorgehen => y(t) = s₁(t) * s₂(t) = ∫ s₁(τ)·s₂(t − τ) dτ; s₂ spiegeln, um t verschieben, mit s₁ multiplizieren, Fläche der Überlappung bestimmen
+Faltung zweier Rechtecke (Mitschrift) => Gleich breit → Dreieck, verschieden breit → Trapez; Start = Summe der Startpunkte, Breite = Summe der Breiten, Fläche = Produkt der Flächen
+Faltungssatz => s₁ * s₂ ∘—• S₁·S₂ (Faltung wird zur Multiplikation) und s₁·s₂ ∘—• S₁ * S₂ (Multiplikation wird zur Faltung)
+Faltungssatz – Beweisidee (Mitschrift) => FT der Faltung ansetzen, Integrale vertauschen, Substitution u = t − τ (dt = du), e^(−jω(u+τ)) = e^(−jωu)·e^(−jωτ) aufspalten → ∫ s₁(τ)e^(−jωτ) dτ · ∫ s₂(u)e^(−jωu) du = S₁·S₂
+
+# Stochastische Signale
+Verteilungsfunktion ↔ Wahrscheinlichkeitsdichte (Mitschrift) => F(x) = ∫₋∞^x p(u) du und p(x) = dF/dx; Gesamtfläche unter p = 1; P(x₁ < x < x₂) = ∫ p dx = F(x₂) − F(x₁)
+Mittelwert und Varianz einer kontinuierlichen Zufallsgröße (Mitschrift) => μ = ∫ x·p(x) dx; σ² = ∫ (x − μ)²·p(x) dx; bei μ = 0 ist σ² die Leistung und σ der Effektivwert
+Autokorrelationsfunktion (AKF) – Definition und Eigenschaften => R_ss(τ) = lim 1/T·∫ s(t)·s(t + τ) dt; R_ss(0) = Leistung = Maximum; R_ss ist gerade
+Wiener-Chintschin-Theorem <> Das Leistungsdichtespektrum Φ(f) ist die Fourier-Transformierte der AKF: Φ(f) = F{R_ss(τ)}
+
+# Abtastung und Quantisierung
+Abtasttheorem => f_A ≥ 2·f_max (bzw. 2B); durch die Abtastung wird das Spektrum bei allen Vielfachen von f_A periodisch wiederholt
+Aliasing – Beispiel 64 Hz Brumm bei f_A = 50 Hz (Mitschrift) => Alias-Frequenz |64 − 50| = 14 Hz; fällt ins Nutzband und lässt sich nicht mehr wegfiltern → vor der Abtastung ein Anti-Aliasing-Tiefpass
+Stufenhöhe bei linearer Quantisierung => Δs = (s_max − s_min)/2ⁿ (n Bit → 2ⁿ Stufen); bei optimaler Rundung ist der Fehler maximal ±Δs/2
+Quantisierungsverzerrungsleistung und Herleitung (Mitschrift) => P_Q = Δs²/12; s_q ist gleichverteilt in ±Δs/2, p(s_q) = 1/Δs, μ = 0 → P_Q = ∫ s_q²·(1/Δs) ds_q = 1/Δs·[s_q³/3] = 1/Δs·(Δs³/24 + Δs³/24) = Δs²/12
+Klirrfaktor durch Quantisierung (Mitschrift) => k = √P_Q / √P = Δs / (√12·U_eff); Beispiel 8 Bit, 10 V Bereich: Δs = 39 mV, Sinus mit 1 V Amplitude → k ≈ 1,6 %
+Störabstand der Quantisierung (Sinus, Vollaussteuerung) => r_Q = 1,5·2^(2n) ≈ 6,02·n + 1,76 dB → jedes zusätzliche Bit bringt etwa 6 dB
+
+# Signalübertragung
+Leitungscodes Manchester und AMI <> Manchester: Pegelwechsel in der Bitmitte (0: −S₁→S₁, 1: S₁→−S₁), gleichstromfrei, gute Taktrückgewinnung, aber doppelte Bandbreite; AMI: 0 = Pegel 0, 1 = abwechselnd +S₁/−S₁, gleichstromfrei, ternär
+Bitfehlerwahrscheinlichkeit bei bipolarer Übertragung (Mitschrift) => Fehler bei „1“: Rauschen < −S₁; Fehler bei „0“: Rauschen > S₁; P_e = ½·erfc(S₁ / (√2·σ)) (σ = Effektivwert des Rauschens)
