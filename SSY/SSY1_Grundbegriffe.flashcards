@@ -1,0 +1,50 @@
+# SSY1 – Grundbegriffe
+
+# Signale
+Signal <> Physikalische Größe (z. B. Spannung), deren zeitlicher Verlauf eine Information trägt
+Analoges Signal <> Wert- und zeitkontinuierlich: kann zu jedem Zeitpunkt jeden Wert innerhalb eines Bereichs annehmen
+Digitales Signal <> Zeit- und wertdiskret: nur zu bestimmten Zeitpunkten definiert und nur endlich viele Werte (durch Abtastung und Quantisierung)
+Deterministisches vs. stochastisches Signal <> Deterministisch: Verlauf ist exakt vorhersagbar (z. B. Sinus); stochastisch: zufällig, nur durch Wahrscheinlichkeiten beschreibbar (z. B. Rauschen)
+Periodisches Signal <> s(t) = s(t + T₀) für alle t; T₀ = Periodendauer
+Grundfrequenz und Grundkreisfrequenz => f₀ = 1/T₀, ω₀ = 2π·f₀ = 2π/T₀
+Harmonische / Oberwelle <> Schwingung mit einem ganzzahligen Vielfachen n·f₀ der Grundfrequenz (n = 1: Grundwelle)
+Gleichanteil <> Zeitlicher Mittelwert des Signals; in der Fourier-Reihe A₀/2 = C₀
+Energiesignal vs. Leistungssignal <> Energiesignal: endliche Energie E (z. B. einzelner Impuls); Leistungssignal: unendliche Energie, aber endliche mittlere Leistung P (z. B. periodische Signale, Rauschen)
+Effektivwert <> Wurzel aus der mittleren Leistung: U_eff = √P = √(1/T·∫ u²(t) dt); Sinus: Û/√2
+Dynamik eines Signals <> Verhältnis von größtem zu kleinstem (noch von Störungen unterscheidbarem) Signalwert, meist in dB
+
+# Spektrum
+Spektrum / Frequenzbereich <> Darstellung eines Signals nach seinen Frequenzanteilen (Amplitude bzw. Betrag und Phase über f)
+Linienspektrum vs. kontinuierliches Spektrum <> Periodische Signale haben ein Linienspektrum (nur bei n·f₀); nichtperiodische Signale haben ein kontinuierliches Spektrum (Spektraldichte S(f))
+Bandbreite B <> Breite des Frequenzbereichs, in dem ein Signal wesentliche Anteile hat bzw. den ein System überträgt
+Dirac-Impuls δ(t) <> Unendlich schmaler, unendlich hoher Impuls mit Fläche 1; Spektrum = 1 (enthält alle Frequenzen gleich stark)
+si-Funktion <> si(x) = sin(x)/x mit si(0) = 1; Spektrum eines Rechteckimpulses
+
+# Systeme
+System <> Anordnung, die ein Eingangssignal x(t) in ein Ausgangssignal y(t) umformt
+Lineares System <> Es gilt das Superpositionsprinzip: a·x₁ + b·x₂ → a·y₁ + b·y₂
+Zeitinvariantes System <> Verhalten ändert sich nicht mit der Zeit: x(t − T₀) → y(t − T₀)
+LTI-System <> Linear und zeitinvariant; vollständig beschrieben durch Impulsantwort h(t) bzw. Übertragungsfunktion H(f); y = x * h, Y = X·H
+Kausales System <> Ausgang hängt nur von aktuellen und vergangenen Eingangswerten ab (keine Reaktion vor der Ursache)
+Stabiles System (BIBO) <> Jedes beschränkte Eingangssignal erzeugt ein beschränktes Ausgangssignal (bounded input → bounded output)
+Impulsantwort h(t) <> Ausgangssignal eines Systems, wenn am Eingang ein Dirac-Impuls δ(t) anliegt
+Übertragungsfunktion H(f) <> Fourier-Transformierte der Impulsantwort; H(f) = Y(f)/X(f)
+
+# Verzerrungen
+Lineare Verzerrung <> Frequenzabhängige Änderung von Amplitude und/oder Phase (z. B. durch Tiefpass); es entstehen keine neuen Frequenzen
+Nichtlineare Verzerrung <> Durch eine nichtlineare Kennlinie entstehen neue Frequenzen (Oberwellen), die im Eingangssignal nicht enthalten waren
+Klirrfaktor k <> Maß für nichtlineare Verzerrung: Effektivwert der Oberwellen / Effektivwert der Grundwelle (bzw. des Gesamtsignals)
+
+# Digitalisierung
+Die 3 Schritte der Digitalisierung <> 1. Abtastung (zeitdiskret), 2. Quantisierung (wertdiskret), 3. Codierung (Zahl → Bitfolge)
+Abtastung <> Signal wird nur zu festen Zeitpunkten (Abstand T_A = 1/f_A) erfasst → das Spektrum wiederholt sich periodisch bei Vielfachen von f_A
+Aliasing <> Bei f_A < 2B überlappen sich die wiederholten Spektren; hohe Frequenzen erscheinen als falsche niedrige Frequenzen und lassen sich nicht mehr trennen
+Anti-Aliasing-Filter <> Tiefpass vor dem Abtaster, der alle Frequenzen über f_A/2 entfernt
+Quantisierung <> Zuordnung jedes Abtastwerts zur nächstgelegenen von 2ⁿ Stufen; der Fehler (Quantisierungsrauschen) ist nicht mehr korrigierbar
+Störabstand (Signal-Rausch-Verhältnis) => SNR = 10·log₁₀(P_Signal / P_Stör) dB
+
+# Stochastik und Übertragung
+Wahrscheinlichkeitsdichte p(x) <> Funktion, deren Fläche zwischen x₁ und x₂ die Wahrscheinlichkeit für einen Wert in diesem Bereich angibt; Gesamtfläche = 1
+Stationär und ergodisch <> Stationär: statistische Eigenschaften ändern sich nicht mit der Zeit; ergodisch: Zeitmittelwert = Scharmittelwert (ein langes Signalstück reicht zur Beschreibung)
+Weißes Rauschen <> Rauschen mit konstantem Leistungsdichtespektrum über alle Frequenzen; AKF ist ein Dirac-Impuls bei τ = 0
+Leitungscodierung <> Umsetzung der Bits in Signalpegel, angepasst an die Leitung (z. B. gleichstromfrei, Taktrückgewinnung möglich)
